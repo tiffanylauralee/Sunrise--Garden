@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inner Healing: Sunrise Garden</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Georgia,serif;color:#fff8ee;text-align:center;background:linear-gradient(#24104a,#7a2a6b 45%,#e8734a 80%,#f7b955) fixed;padding:24px 18px 110px}
+section{display:none;max-width:640px;margin:auto}section.on{display:block}h1{font-size:2em}
+.card,textarea{background:rgba(30,8,45,.55);border:1px solid #f7c873;border-radius:22px;padding:20px;margin:14px 0;font-size:1.2em;color:#fff8ee;width:100%}
+button{font:inherit;font-size:1.05em;background:#f7c873;color:#2b0d3f;border:0;border-radius:40px;padding:13px 20px;margin:6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#1d0a33;display:flex;justify-content:center}nav button{flex:1;max-width:130px;font-size:.9em;margin:5px 3px;padding:12px 2px}
+#orb{width:180px;height:180px;margin:50px auto;border-radius:50%;background:radial-gradient(#fff3c4,#f08a5d,#8a2d78);box-shadow:0 0 60px #f7c873;transition:transform 4s}#orb.big{transform:scale(1.4)}
+#garden{font-size:2.6em;min-height:90px}textarea{height:180px;transition:opacity 2s,transform 2s}.gone{opacity:0;transform:translateY(-90px)}
+</style></head><body>
+<section id="home" class="on"><img src="cover.jpg" alt="Sunrise Garden by Tiffany Laura Lee" style="width:100%;border-radius:22px"><p>by The Tiffany Lee Inner Healing Project</p><p>How is your heart today?</p>
+<button onclick="feel('heavy')">Heavy</button><button onclick="feel('anxious')">Anxious</button><button onclick="feel('unsure')">Unsure</button><button onclick="feel('hopeful')">Hopeful</button>
+<div class="card" id="word" aria-live="polite">Pick a feeling to receive your words.</div></section>
+<section id="breathe"><h1>Breathe</h1><div id="orb"></div><p id="cue">Follow the sun.</p><button onclick="breathe()">Start or stop</button></section>
+<section id="release"><h1>Let It Go</h1><p>Write what you're carrying. It is never saved or sent.</p><textarea id="t" aria-label="What you are carrying"></textarea><button onclick="letGo()">Release it</button><p id="done"></p></section>
+<section id="grow"><h1>Your Garden</h1><div class="card"><div id="garden"></div><p id="count"></p></div><p>A flower blooms each day you release or breathe.</p></section>
+<section id="about"><h1>Our Mission</h1><div class="card"><b>Healing starts within, and everyone deserves a place to call home.</b><br><br>The Tiffany Lee Inner Healing Project Incorporated is a California nonprofit focused on developing permanent supportive housing and affordable housing in the Coachella Valley.</div><div class="card">Created by Tiffany Lee. A quiet place to check in, breathe, release and grow.<br><br>Privacy: nothing you write leaves your device. Only your garden days are stored on it.<br><br>This app is not medical care or therapy.</div></section>
+<nav><button onclick="go('home')">Check in</button><button onclick="go('breathe')">Breathe</button><button onclick="go('release')">Release</button><button onclick="go('grow')">Garden</button><button onclick="go('about')">Mission</button></nav>
+<script>
+const W={heavy:["You do not have to carry all of it today.","Rest is part of rising.","What hurt you does not get to name you."],anxious:["This moment is the only one you have to handle.","Slow is still forward.","You can feel the wave and still stand."],unsure:["The next small step is enough.","Your discernment is growing.","You are allowed to not know yet."],hopeful:["Let that light lead you.","What you are building matters.","Your joy is not too much."]};
+const $=i=>document.getElementById(i);let n=0,timer;
+function go(p){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==p));if(p=='grow')draw();scrollTo(0,0)}
+function feel(m){$('word').textContent=W[m][n++%3]}
+function days(){try{return JSON.parse(localStorage.days||'[]')}catch(e){return[]}}
+function bloom(){const d=days(),t=new Date().toDateString();if(!d.includes(t)){d.push(t);try{localStorage.days=JSON.stringify(d)}catch(e){}}}
+function draw(){const c=days().length;$('garden').textContent=c?'🌸🌻🌺🌷'.repeat(8).match(/./gu).slice(0,Math.min(c,30)).join(''):'🌱';$('count').textContent=c+(c==1?' day':' days')+' of showing up'}
+function breathe(){const o=$('orb');if(timer){clearInterval(timer);timer=0;o.className='';$('cue').textContent='Follow the sun.';return}let i=true;const s=()=>{o.className=i?'big':'';$('cue').textContent=i?'Breathe in':'Breathe out';i=!i};s();timer=setInterval(s,4000);bloom()}
+function letGo(){const t=$('t');if(!t.value.trim())return;t.classList.add('gone');setTimeout(()=>{t.value='';t.classList.remove('gone');$('done').textContent='Released. A flower is in your garden.';bloom()},2000)}
+</script></body></html>
